@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAW® STUDIO — Photography & Film</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header id="studio">
+<h1><span>RAW<sup>®</sup></span> STUDIO</h1>
+<strong class="tag">THIS IS A SPACE FOR<br> DISCOVERY</strong>
+<div class="hero-photo"><img src="assets/hero.jpg" alt="Lighting setup inside the photography studio"><i class="chair-square" aria-hidden="true"></i></div>
+<i class="pixel"></i><i class="pixel two"></i>
+<div class="studio-switch" aria-label="Studio information" role="group"><button type="button" aria-controls="studio-index" aria-pressed="false">Index</button><button type="button" aria-controls="studio-about" aria-pressed="true">About Raw</button></div>
+<div class="index" id="studio-index"><h2>INDEX</h2><p>Our studios are designed for visual exploration.<br>We bring together raw architecture, professional lighting and carefully curated spaces. Every detail is considered, every setup has a purpose. Built for photographers, filmmakers, and creative minds.</p></div>
+<div class="about" id="studio-about"><h2>ABOUT RAW</h2><p>Raw is an independent creative space for photography and film production.<br>A place where ideas take shape through light, composition, and experimentation.</p></div>
+<a class="explore" href="#spaces">[ EXPLORE SPACES ]</a>
+</header>
+<button class="menu" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><i></i><i></i><i></i></button>
+<dialog id="navigation" aria-label="Studio navigation"><button class="close" aria-label="Close navigation">×</button><nav><a href="#studio">Studio</a><a href="#tools">Cameras</a><a href="#spaces">Spaces</a><a href="#contact">Get in touch ↗</a></nav></dialog>
+<section id="tools"><div class="intro"><p>Our stockists are selected through a curated process. Prioritizing alignment with our design philosophy, material standards, and cultural positioning.</p><p><b>TOOLS WITHOUT LIMITS.</b><br>Every tool is selected to support the creative process.</p></div>
+<div class="cameras">
+<figure><img src="assets/nikon.jpg" alt="Nikon camera outlined in lime"><figcaption>[02 / NIKON Z8]</figcaption></figure>
+<figure><img src="assets/canon.jpg" alt="Canon camera outlined in lime"><figcaption>[01 / CANON EOS R5]</figcaption></figure>
+<figure><img src="assets/sony.jpg" alt="Sony camera outlined in lime"><figcaption>[03 / SONY A7R V]</figcaption></figure>
+</div></section>
+<section id="spaces"><div class="section-title"><h2>BEHIND THE SCENES</h2><b>RAW STUDIO</b></div>
+<article><div class="shot"><img src="assets/filming.jpg" alt="Camera operator preparing a shot"><i class="beam"></i></div><div><h2>CREATIVITY IN MOTION.</h2><p>Our studio offers a versatile space for photography and film production. Carefully designed interiors and professional equipment provide everything needed for different creative projects.</p></div></article>
+<article class="reverse"><div><h2>SPACE TO CREATE</h2><p>Every photograph begins with an idea. Through light, composition and attention to detail, we create an environment where photographers can experiment and bring their vision to life.</p></div><img src="assets/space.jpg" alt="Open studio with a white seamless backdrop"></article></section>
+<section class="wall"><a href="mailto:hello@rawstudio.ru">LET'S CREATE<br>SOMETHING<br>UNFORGETTABLE.</a><a href="#contact">Have a project in mind? Get in touch with us and let's bring your ideas to life.</a></section>
+
+<footer id="contact"><div><small>[ GET IN TOUCH ]</small><strong>RAW<sup>®</sup> STUDIO</strong><p>Have questions or want<br>to book a studio?</p></div><div><small>CONTACTS</small><a href="mailto:hello@rawstudio.ru">hello@rawstudio.ru ↗</a><a href="tel:+71112223344">+7 111 222 33 44</a></div><div><small>LOCATION</small><a href="mailto:hello@rawstudio.ru?subject=Studio%20location">Ask for directions ↗</a></div><div><small>STUDIO</small><a href="#studio">Back to top ↑</a></div></footer>
+</main>
+<script>
+const menu=document.querySelector('.menu'), panel=document.querySelector('dialog');
+menu.onclick=()=>{panel.showModal();menu.setAttribute('aria-expanded','true')};
+panel.onclick=e=>{if(e.target===panel||e.target.closest('button,a'))panel.close()};
+panel.onclose=()=>menu.setAttribute('aria-expanded','false');
+const studio = document.querySelector('#studio');
+const choices = studio.querySelectorAll('.studio-switch button');
+function showStudioCopy(selected) {
+  studio.dataset.copy = selected.getAttribute('aria-controls');
+  choices.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+}
+choices.forEach(button => button.addEventListener('click', () => showStudioCopy(button)));
+showStudioCopy(choices[1]);
+</script>
+</html>
+
